@@ -1,0 +1,16 @@
+-- Run as the PostgreSQL administrator against an empty database.
+-- Creating role passwords via psql variables avoids interpolating secrets into shell SQL text.
+\set ON_ERROR_STOP on
+
+-- Start with a separate schema owner that owns the EF-created schema, and a non-owner app role.
+CREATE ROLE knowledge_admin LOGIN PASSWORD :'admin_password';
+CREATE ROLE knowledge_app LOGIN PASSWORD :'app_password';
+CREATE DATABASE knowledge_testing OWNER knowledge_admin;
+
+\connect knowledge_testing
+GRANT CONNECT ON DATABASE knowledge_testing TO knowledge_app;
+GRANT USAGE ON SCHEMA public TO knowledge_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE knowledge_admin IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO knowledge_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE knowledge_admin IN SCHEMA public
+    GRANT USAGE, SELECT ON SEQUENCES TO knowledge_app;

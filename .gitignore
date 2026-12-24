@@ -1,0 +1,21 @@
+# .NET build output
+**/bin/
+**/obj/
+TestResults/
+
+# IDE and local project state
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local secrets and databases
+.env
+.env.local
+*.db
+*.db-shm
+*.db-wal
+
+# Generated packages and distributions
+artifacts/
+*.zip

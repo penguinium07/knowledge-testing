@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: knowledge-testing-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: knowledge_testing
+      POSTGRES_USER: knowledge_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in your environment}
+      KNOWLEDGE_APP_PASSWORD: ${KNOWLEDGE_APP_PASSWORD:?Set KNOWLEDGE_APP_PASSWORD in your environment}
+    ports:
+      - "5432:5432"
+    volumes:
+      - knowledge-testing-data:/var/lib/postgresql/data
+      - ./database/01-create-app-role.sh:/docker-entrypoint-initdb.d/001-create-app-role.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowledge_admin -d knowledge_testing"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  knowledge-testing-data:
