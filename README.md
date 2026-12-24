@@ -16,7 +16,6 @@
 - [Быстрый запуск](#быстрый-запуск)
 - [Подключение PostgreSQL](#подключение-postgresql)
 - [Сборка и тесты](#сборка-и-тесты)
-- [Сборка для преподавателя](#сборка-для-преподавателя)
 - [Структура проекта](#структура-проекта)
 
 ## Фотоотчёт
@@ -90,14 +89,6 @@ dotnet test KnowledgeTesting.sln
 
 Последняя локальная проверка прошла успешно: **35 тестов**.
 
-## Сборка для преподавателя
-
-[Скачать автономную сборку](https://github.com/penguinium07/knowledge-testing/releases/latest/download/KnowledgeTesting-Teacher.zip) · [Инструкция по запуску](docs/guides/teacher-run.md)
-
-Распакуйте ZIP на Windows 10/11 x64 и запустите `KnowledgeTesting.App.exe`. Устанавливать .NET, PostgreSQL или Docker не требуется. Приложение создаст локальную базу и демонстрационные записи при первом запуске.
-
-Локальный EXE этой сборки лежит в `artifacts/TeacherPackage/KnowledgeTesting.App.exe`. В скачанном ZIP он находится в корне архива после распаковки.
-
 ## Структура проекта
 
 - `src/KnowledgeTesting.App` — WPF-интерфейс и запуск приложения.
@@ -107,5 +98,5 @@ dotnet test KnowledgeTesting.sln
 - `tests/KnowledgeTesting.Tests` — модульные тесты.
 - `database` — схема, миграционные и демонстрационные SQL-скрипты.
 - `scripts` — PowerShell-сценарий запуска.
-- `docs/guides` — инструкции по PostgreSQL и запуску для преподавателя.
+- `docs/guides` — инструкция по PostgreSQL.
 - `docs/screenshots` — изображения интерфейса для этого README.
